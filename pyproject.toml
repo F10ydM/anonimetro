@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anonimetro"
+version = "0.1.0"
+description = "Mede o risco de reidentificação de bases de dados e emite parecer técnico-jurídico sob a LGPD"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Arthur Moreira Martins", email = "arthur.apxgp@gmail.com" }]
+keywords = ["lgpd", "privacidade", "anonimizacao", "k-anonimato", "reidentificacao"]
+
+dependencies = [
+    "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Repository = "https://github.com/F10ydM/anonimetro"
+
+# Diz ao setuptools que os pacotes estão sob src/, e não na raiz.
+# É esta seção que faz o "src layout" funcionar.
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
